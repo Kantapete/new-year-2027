@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080e20">
+
+    <meta name="description" content="ของขวัญและคำอวยพรพิเศษสำหรับปีใหม่ 2027">
+
+    <title>Happy New Year 2027 | นวรัตน์</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- GLOBAL BACKGROUND & EFFECTS   -->
+    <!-- ============================= -->
+
+    <div id="background"></div>
+
+    <div id="stars" aria-hidden="true"></div>
+
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+
+    <!-- ============================= -->
+    <!-- AUDIO SYSTEM                  -->
+    <!-- ============================= -->
+
+    <audio id="background-music" preload="none" loop>
+
+        <source src="assets/audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+    <audio id="fireworks-sound" preload="none">
+        <source src="assets/audio/fireworks.wav" type="audio/wav">
+    </audio>
+
+
+    <!-- ============================= -->
+    <!-- GLOBAL CONTROLS               -->
+    <!-- ============================= -->
+
+    <header class="global-controls">
+
+        <div class="brand">
+            NEW YEAR 2027
+        </div>
+
+        <button id="sound-toggle" class="sound-button" type="button" aria-label="เปิดหรือปิดเสียง" aria-pressed="false">
+
+            🔇
+
+        </button>
+
+    </header>
+
+
+    <!-- PROGRESS INDICATOR -->
+
+    <div class="progress-container">
+
+        <div id="progress-bar" class="progress-bar" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0"
+            aria-valuemax="8" aria-valuenow="1">
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- MAIN APPLICATION              -->
+    <!-- ============================= -->
+
+    <main id="app">
+
+
+        <!-- ========================= -->
+        <!-- SCENE 01 : WELCOME        -->
+        <!-- ========================= -->
+
+        <section id="scene-1" class="scene active">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    A SPECIAL GIFT FOR YOU
+                </p>
+
+                <h1 class="welcome-year">
+                    2027
+                </h1>
+
+                <h2 class="scene-title">
+                    Happy New Year
+                </h2>
+
+                <p class="scene-description">
+
+                    ก่อนที่เราจะเริ่มต้นปีใหม่<br>
+
+                    มีบางสิ่งที่อยากมอบให้คุณ
+
+                </p>
+
+                <button id="start-button" class="primary-button" type="button" data-next="2">
+
+                    เปิดรับความสุข ✨
+
+                </button>
+
+                <p class="small-text">
+
+                    Created with love by นวรัตน์
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 02 : SURPRISE GIFT  -->
+        <!-- ========================= -->
+
+        <section id="scene-2" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    YOUR SPECIAL SURPRISE
+                </p>
+
+                <h2 class="scene-title">
+
+                    ของขวัญสำหรับคุณ
+
+                </h2>
+
+                <button id="gift-box" class="gift-box" type="button" aria-label="เปิดกล่องของขวัญ">
+
+                    <span class="gift-glow"></span>
+
+                    <span class="gift-body"></span>
+
+                    <span class="gift-lid"></span>
+
+                    <span class="gift-ribbon"></span>
+
+                    <span class="gift-bow"></span>
+
+                </button>
+
+                <p class="scene-description">
+
+                    ลองสัมผัสกล่องของขวัญดูสิ
+
+                </p>
+
+                <p class="small-text">
+
+                    TAP TO OPEN
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 03 : COUNTDOWN      -->
+        <!-- ========================= -->
+
+        <section id="scene-3" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    GET READY
+                </p>
+
+                <h2 id="countdown-number" class="countdown-number" aria-live="polite">
+
+                    3
+
+                </h2>
+
+                <div id="countdown-celebration" hidden>
+
+                    <h2 class="celebration-title">
+
+                        HAPPY<br>NEW YEAR
+
+                    </h2>
+
+                    <p class="celebration-year">
+
+                        2027
+
+                    </p>
+
+                    <p>
+
+                        ยินดีต้อนรับสู่การเริ่มต้นใหม่
+
+                    </p>
+
+                    <button class="primary-button" type="button" data-next="4">
+
+                        รับคำอวยพร
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 04 : WISHES FROM ME -->
+        <!-- ========================= -->
+
+        <section id="scene-4" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    A LETTER FROM ME
+                </p>
+
+                <h2 class="scene-title">
+
+                    จดหมายถึงคุณ
+
+                </h2>
+
+                <button id="envelope" class="envelope" type="button" aria-label="เปิดจดหมายอวยพร">
+
+                    <span class="envelope-back"></span>
+
+                    <span class="envelope-paper"></span>
+
+                    <span class="envelope-front"></span>
+
+                    <span class="envelope-flap"></span>
+
+                    <span class="envelope-seal">
+
+                        ✦
+
+                    </span>
+
+                </button>
+
+                <p id="letter-hint" class="small-text">
+
+                    สัมผัสเพื่อเปิดจดหมาย
+
+                </p>
+
+                <article id="letter-content" class="letter-content" hidden>
+
+                    <h3>ถึงคุณในปี 2027</h3>
+
+                    <p>
+
+                        ขอบคุณที่เดินทางผ่านเรื่องราว
+                        มากมายมาตลอดปีที่ผ่านมา
+
+                    </p>
+
+                    <p>
+
+                        ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วย
+                        รอยยิ้ม ความสุข และความสำเร็จ
+
+                    </p>
+
+                    <p>
+
+                        ขอให้ทุกความเหนื่อยล้า
+                        ถูกแทนที่ด้วยความสบายใจ
+
+                    </p>
+
+                    <p>
+
+                        และขอให้คุณได้พบกับสิ่งดี ๆ
+                        ที่คู่ควรกับคุณเสมอ
+
+                    </p>
+
+                    <p class="signature">
+
+                        With best wishes,<br>
+
+                        นวรัตน์
+
+                    </p>
+
+                    <button class="primary-button" type="button" data-next="5">
+
+                        ไปต่อ ✨
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 05 : LUCKY WISHES   -->
+        <!-- ========================= -->
+
+        <section id="scene-5" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    YOUR LUCKY WISH
+                </p>
+
+                <h2 class="scene-title">
+
+                    คำอวยพรแห่งโชคชะตา
+
+                </h2>
+
+                <p class="scene-description">
+
+                    เลือกการ์ดหนึ่งใบ
+                    เพื่อรับคำอวยพรพิเศษ
+
+                </p>
+
+                <div class="lucky-cards">
+
+                    <button class="lucky-card" type="button" data-card="1" aria-label="เลือกการ์ดใบที่ 1">
+
+                        <span>✦</span>
+                        <span>01</span>
+
+                    </button>
+
+                    <button class="lucky-card" type="button" data-card="2" aria-label="เลือกการ์ดใบที่ 2">
+
+                        <span>☾</span>
+                        <span>02</span>
+
+                    </button>
+
+                    <button class="lucky-card" type="button" data-card="3" aria-label="เลือกการ์ดใบที่ 3">
+
+                        <span>☀</span>
+                        <span>03</span>
+
+                    </button>
+
+                </div>
+
+                <div id="lucky-result" class="lucky-result" aria-live="polite" hidden>
+
+                    <h3 id="lucky-title"></h3>
+
+                    <p id="lucky-message"></p>
+
+                    <button class="primary-button" type="button" data-next="6">
+
+                        รับชมของขวัญพิเศษ
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 06 : SPECIAL VIDEO  -->
+        <!-- ========================= -->
+
+        <section id="scene-6" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    A SPECIAL MESSAGE
+                </p>
+
+                <h2 class="scene-title">
+
+                    มีบางสิ่งอยากบอกคุณ
+
+                </h2>
+
+                <p class="scene-description">
+
+                    คลิปนี้จัดทำขึ้นเพื่อส่งต่อ
+                    ความสุขให้กับคุณ
+
+                </p>
+
+                <div class="video-frame">
+
+                    <video id="greeting-video" controls playsinline preload="none">
+
+                        <source src="assets/videos/greeting.mp4" type="video/mp4">
+
+                        เบราว์เซอร์ของคุณ
+                        ไม่รองรับการเล่นวิดีโอ
+
+                    </video>
+
+                </div>
+
+                <button class="primary-button" type="button" data-next="7">
+
+                    รับความสุขเพิ่มเติม ✨
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 07 : TOUCH THE STARS-->
+        <!-- ========================= -->
+
+        <section id="scene-7" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    TOUCH THE STARS
+                </p>
+
+                <h2 class="scene-title">
+
+                    ดวงดาวแห่งความสุข
+
+                </h2>
+
+                <p class="scene-description">
+
+                    สัมผัสดวงดาวทั้ง 5 ดวง
+                    เพื่อรับคำอวยพร
+
+                </p>
+
+                <div class="wish-stars">
+
+                    <button class="wish-star" type="button" data-star="0" aria-label="เปิดดาวแห่งความสุข">
+
+                        ✦
+
+                    </button>
+
+                    <button class="wish-star" type="button" data-star="1" aria-label="เปิดดาวแห่งสุขภาพ">
+
+                        ✦
+
+                    </button>
+
+                    <button class="wish-star" type="button" data-star="2" aria-label="เปิดดาวแห่งความสำเร็จ">
+
+                        ✦
+
+                    </button>
+
+                    <button class="wish-star" type="button" data-star="3" aria-label="เปิดดาวแห่งความรัก">
+
+                        ✦
+
+                    </button>
+
+                    <button class="wish-star" type="button" data-star="4" aria-label="เปิดดาวแห่งความสมหวัง">
+
+                        ✦
+
+                    </button>
+
+                </div>
+
+                <div id="star-message" class="star-message" aria-live="polite">
+
+                    ความสุขกำลังรอคุณอยู่
+
+                </div>
+
+                <p id="star-counter">
+
+                    0 / 5
+
+                </p>
+
+                <button id="stars-next-button" class="primary-button" type="button" data-next="8" hidden>
+
+                    ไปสู่ช่วงเวลาสุดท้าย
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCENE 08 : GRAND FINALE   -->
+        <!-- ========================= -->
+
+        <section id="scene-8" class="scene" hidden>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">
+                    A BEAUTIFUL NEW BEGINNING
+                </p>
+
+                <h2 class="final-title">
+
+                    Happy New Year
+
+                </h2>
+
+                <div class="final-year">
+
+                    2027
+
+                </div>
+
+                <p class="final-message">
+
+                    ขอให้ปี 2570<br>
+
+                    เป็นปีที่ดีที่สุดของคุณ<br><br>
+
+                    ขอให้มีความสุขในทุกวัน<br>
+
+                    สมหวังในทุกความตั้งใจ<br>
+
+                    และมีรอยยิ้มตลอดทั้งปี
+
+                </p>
+
+                <div class="final-signature">
+
+                    With love &amp; best wishes,
+
+                    <strong>นวรัตน์</strong>
+
+                </div>
+
+                <div class="final-actions">
+
+                    <button id="replay-button" class="secondary-button" type="button">
+
+                        ↻ เล่นอีกครั้ง
+
+                    </button>
+
+                    <button id="share-button" class="secondary-button" type="button">
+
+                        แชร์ความสุข
+
+                    </button>
+
+                </div>
+
+                <p id="share-status" aria-live="polite"></p>
+
+                <p class="small-text">
+
+                    © 2027 นวรัตน์
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
